@@ -2,11 +2,6 @@ import requests
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin
 
-# ANSI color codes
-# chatGPT nonsense..
-BLUE = "\033[94m"
-RESET = "\033[0m"
-
 userinput = None
 while userinput != "exit":
     userinput = input(f'? ')
@@ -44,8 +39,8 @@ while userinput != "exit":
     # just print links underneath for now?
    
     for i, link in enumerate(links):
-        linkurl = link[0]
-        print(f'[{i}]\t {linkurl[:15]:<15} -> {link[1][:25]}') # [1] is the url [25] is max len of substring.. 
+        tag = link[0]
+        print(f'[{i:<2}]\t {tag[:45]:<45} -> {link[1][:45]}') # [1] is the url [25] is max len of substring.. 
     
     print(f'**********************************************************')
     
